@@ -1,0 +1,408 @@
+:root {
+  --bg: #f6efe4;
+  --bg-secondary: #d9efe8;
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-strong: #ffffff;
+  --text: #20303c;
+  --muted: #5c6a76;
+  --border: rgba(32, 48, 60, 0.1);
+  --primary: #e9724c;
+  --primary-dark: #c45431;
+  --secondary: #1d7f6f;
+  --secondary-dark: #14695d;
+  --shadow: 0 16px 42px rgba(32, 48, 60, 0.11);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: "Source Sans 3", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(233, 114, 76, 0.16), transparent 24%),
+    radial-gradient(circle at top right, rgba(29, 127, 111, 0.14), transparent 22%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-secondary) 100%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-header,
+.site-footer,
+.page-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 24px;
+  padding-bottom: 16px;
+}
+
+.brand-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand {
+  font-family: "Outfit", sans-serif;
+  font-size: 1.7rem;
+  font-weight: 800;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.site-nav {
+  display: flex;
+  gap: 18px;
+  font-weight: 700;
+}
+
+.site-nav a {
+  padding: 8px 12px;
+  border-radius: 999px;
+}
+
+.site-nav a:hover {
+  background: rgba(255, 255, 255, 0.58);
+}
+
+.page-shell {
+  padding-top: 18px;
+  padding-bottom: 40px;
+}
+
+.hero,
+.detail-hero,
+.booking-layout,
+.detail-grid,
+.stats-grid,
+.card-grid,
+.feature-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.hero {
+  grid-template-columns: 1.3fr 0.9fr;
+  align-items: center;
+}
+
+.hero h1,
+.section-block h1,
+.detail-hero h1 {
+  margin: 0;
+  font-family: "Outfit", sans-serif;
+  line-height: 1;
+}
+
+.hero h1,
+.detail-hero h1 {
+  font-size: clamp(2.4rem, 4vw, 4rem);
+  max-width: 12ch;
+}
+
+.hero-text {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 1.05rem;
+  max-width: 60ch;
+}
+
+.hero-actions,
+.inline-actions,
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn,
+.chip {
+  border: none;
+  border-radius: 16px;
+  padding: 12px 18px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff;
+}
+
+.btn.secondary {
+  background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));
+  color: #fff;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.chip {
+  background: rgba(255, 255, 255, 0.74);
+}
+
+.chip.active {
+  background: #20303c;
+  color: #fff;
+}
+
+.hero-card,
+.card,
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  box-shadow: var(--shadow);
+}
+
+.hero-card,
+.panel {
+  padding: 26px;
+}
+
+.card {
+  padding: 22px;
+}
+
+.stats-grid {
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 18px;
+}
+
+.stats-grid article {
+  background: var(--surface-strong);
+  border-radius: 18px;
+  padding: 18px;
+}
+
+.stats-grid strong {
+  display: block;
+  font-size: 1.8rem;
+  margin-bottom: 6px;
+}
+
+.section-block {
+  margin-top: 28px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.section-heading h2,
+.card h2,
+.card h3 {
+  margin-top: 0;
+  font-family: "Outfit", sans-serif;
+}
+
+.text-link {
+  font-weight: 800;
+  color: var(--secondary-dark);
+}
+
+.card-grid {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.badge {
+  display: inline-flex;
+  background: rgba(233, 114, 76, 0.16);
+  color: var(--primary-dark);
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.feature-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.feature-grid article {
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 20px;
+  padding: 18px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.list {
+  padding-left: 18px;
+  line-height: 1.7;
+}
+
+.detail-hero {
+  grid-template-columns: 1.3fr 0.7fr;
+  align-items: center;
+}
+
+.detail-price {
+  background: rgba(255, 255, 255, 0.62);
+  border-radius: 24px;
+  padding: 24px;
+  text-align: center;
+}
+
+.detail-price span,
+.detail-price small {
+  display: block;
+}
+
+.detail-price strong {
+  display: block;
+  font-size: 2.3rem;
+  margin: 12px 0;
+}
+
+.detail-grid,
+.booking-layout {
+  grid-template-columns: 1.1fr 0.9fr;
+  margin-top: 24px;
+}
+
+.form-card label {
+  display: block;
+  margin-bottom: 8px;
+  margin-top: 14px;
+  font-weight: 700;
+}
+
+.form-card input,
+.form-card select,
+.form-card textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 13px 14px;
+  font: inherit;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.message {
+  margin-bottom: 18px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.message.success {
+  background: #def7e8;
+  color: #15603c;
+}
+
+.message.error {
+  background: #fee2e2;
+  color: #9f1d1d;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 14px 12px;
+  text-align: left;
+  border-bottom: 1px solid rgba(32, 48, 60, 0.09);
+}
+
+th {
+  font-family: "Outfit", sans-serif;
+}
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+  padding-bottom: 30px;
+  color: var(--muted);
+}
+
+.narrow {
+  max-width: 760px;
+}
+
+.centered-card {
+  text-align: center;
+}
+
+@media (max-width: 920px) {
+  .site-header,
+  .section-heading,
+  .site-footer,
+  .hero,
+  .detail-hero,
+  .detail-grid,
+  .booking-layout,
+  .stats-grid,
+  .feature-grid {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .site-nav {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    padding-top: 16px;
+  }
+
+  .page-shell,
+  .site-header,
+  .site-footer {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .hero-card,
+  .card,
+  .panel {
+    border-radius: 20px;
+  }
+}

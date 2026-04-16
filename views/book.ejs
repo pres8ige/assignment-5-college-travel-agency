@@ -1,0 +1,81 @@
+<%- include("partials/header", { pageTitle }) %>
+
+<main class="page-shell">
+  <section class="section-block">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Booking Form</p>
+        <h1>Submit a trip request for your college group</h1>
+      </div>
+    </div>
+
+    <% if (successMessage) { %>
+      <div class="message success"><%= successMessage %></div>
+    <% } %>
+
+    <% if (errorMessage) { %>
+      <div class="message error"><%= errorMessage %></div>
+    <% } %>
+
+    <div class="booking-layout">
+      <form class="card form-card" method="post" action="/book">
+        <label for="coordinatorName">Coordinator Name</label>
+        <input id="coordinatorName" name="coordinatorName" type="text" value="<%= formData.coordinatorName || '' %>" required />
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" value="<%= formData.email || '' %>" required />
+
+        <label for="phone">Phone</label>
+        <input id="phone" name="phone" type="text" value="<%= formData.phone || '' %>" required />
+
+        <label for="collegeName">College Name</label>
+        <input id="collegeName" name="collegeName" type="text" value="<%= formData.collegeName || '' %>" required />
+
+        <label for="students">Number of Students</label>
+        <input id="students" name="students" type="number" min="10" value="<%= formData.students || '' %>" required />
+
+        <label for="travelDate">Preferred Travel Date</label>
+        <input id="travelDate" name="travelDate" type="date" value="<%= formData.travelDate || '' %>" required />
+
+        <label for="packageSlug">Select Package</label>
+        <select id="packageSlug" name="packageSlug" required>
+          <option value="">Choose a package</option>
+          <% travelPackages.forEach((travelPackage) => { %>
+            <option
+              value="<%= travelPackage.slug %>"
+              <%= (formData.packageSlug === travelPackage.slug || selectedPackage?.slug === travelPackage.slug) ? "selected" : "" %>
+            >
+              <%= travelPackage.title %> - ₹<%= travelPackage.pricePerStudent %>/student
+            </option>
+          <% }) %>
+        </select>
+
+        <label for="notes">Additional Notes</label>
+        <textarea id="notes" name="notes" rows="5"><%= formData.notes || '' %></textarea>
+
+        <button class="btn primary full-width" type="submit">Submit Booking Request</button>
+      </form>
+
+      <aside class="card info-card">
+        <h2>Booking Notes</h2>
+        <ul class="list">
+          <li>Minimum group size is 10 students.</li>
+          <li>Requests are stored locally in a JSON file for review.</li>
+          <li>You can review all submissions from the bookings page.</li>
+          <li>Final confirmation is handled by the travel coordinator.</li>
+        </ul>
+
+        <% if (selectedPackage) { %>
+          <div class="package-snippet">
+            <p class="eyebrow">Selected Package</p>
+            <h3><%= selectedPackage.title %></h3>
+            <p><%= selectedPackage.location %> • <%= selectedPackage.duration %></p>
+            <strong>₹<%= selectedPackage.pricePerStudent %> / student</strong>
+          </div>
+        <% } %>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<%- include("partials/footer") %>

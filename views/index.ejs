@@ -1,0 +1,88 @@
+<%- include("partials/header", { pageTitle }) %>
+
+<main class="page-shell">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">College Travel Agency Website</p>
+      <h1>Plan safe, organized, and memorable group tours for students.</h1>
+      <p class="hero-text">
+        Campus Trails helps colleges manage educational tours, industrial visits, adventure camps,
+        and leisure travel packages from one simple platform.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="/packages">Explore Packages</a>
+        <a class="btn secondary" href="/book">Book a Trip</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <h2>Quick Snapshot</h2>
+      <div class="stats-grid">
+        <article>
+          <strong><%= highlights.destinations %></strong>
+          <span>Available Packages</span>
+        </article>
+        <article>
+          <strong><%= highlights.totalSeats %></strong>
+          <span>Open Seats</span>
+        </article>
+        <article>
+          <strong>₹<%= highlights.averagePrice %></strong>
+          <span>Avg Price / Student</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Featured Trips</p>
+        <h2>Top packages for student groups</h2>
+      </div>
+      <a class="text-link" href="/packages">View all packages</a>
+    </div>
+
+    <div class="card-grid">
+      <% featuredPackages.forEach((travelPackage) => { %>
+        <article class="card">
+          <p class="badge"><%= travelPackage.category %></p>
+          <h3><%= travelPackage.title %></h3>
+          <p class="muted"><%= travelPackage.location %> • <%= travelPackage.duration %></p>
+          <p><%= travelPackage.summary %></p>
+          <div class="card-meta">
+            <span>₹<%= travelPackage.pricePerStudent %> / student</span>
+            <span><%= travelPackage.seatsAvailable %> seats</span>
+          </div>
+          <a class="btn secondary" href="/packages/<%= travelPackage.slug %>">View details</a>
+        </article>
+      <% }) %>
+    </div>
+  </section>
+
+  <section class="section-block panel">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Why Colleges Choose Us</p>
+        <h2>Simple workflow for coordinators</h2>
+      </div>
+    </div>
+
+    <div class="feature-grid">
+      <article>
+        <h3>Curated packages</h3>
+        <p>Trips are organized for college groups with budget, safety, and logistics in mind.</p>
+      </article>
+      <article>
+        <h3>Booking records</h3>
+        <p>All submitted booking requests are stored in a local JSON dataset for easy review.</p>
+      </article>
+      <article>
+        <h3>Department friendly</h3>
+        <p>Suitable for industrial visits, educational tours, farewell trips, and club events.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<%- include("partials/footer") %>

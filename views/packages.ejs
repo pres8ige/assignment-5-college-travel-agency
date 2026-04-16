@@ -1,0 +1,46 @@
+<%- include("partials/header", { pageTitle }) %>
+
+<main class="page-shell">
+  <section class="section-block">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Travel Packages</p>
+        <h1>Browse packages for different college needs</h1>
+      </div>
+    </div>
+
+    <div class="filter-row">
+      <a class="chip <%= !selectedCategory ? 'active' : '' %>" href="/packages">All</a>
+      <a class="chip <%= selectedCategory === 'adventure' ? 'active' : '' %>" href="/packages?category=adventure">Adventure</a>
+      <a class="chip <%= selectedCategory === 'educational' ? 'active' : '' %>" href="/packages?category=educational">Educational</a>
+      <a class="chip <%= selectedCategory === 'industrial' ? 'active' : '' %>" href="/packages?category=industrial">Industrial</a>
+      <a class="chip <%= selectedCategory === 'leisure' ? 'active' : '' %>" href="/packages?category=leisure">Leisure</a>
+    </div>
+
+    <div class="card-grid">
+      <% travelPackages.forEach((travelPackage) => { %>
+        <article class="card">
+          <p class="badge"><%= travelPackage.category %></p>
+          <h3><%= travelPackage.title %></h3>
+          <p class="muted"><%= travelPackage.location %> • <%= travelPackage.duration %></p>
+          <p><%= travelPackage.summary %></p>
+          <ul class="list">
+            <% travelPackage.includes.slice(0, 3).forEach((item) => { %>
+              <li><%= item %></li>
+            <% }) %>
+          </ul>
+          <div class="card-meta">
+            <span>₹<%= travelPackage.pricePerStudent %> / student</span>
+            <span>Rating <%= travelPackage.rating %></span>
+          </div>
+          <div class="inline-actions">
+            <a class="btn secondary" href="/packages/<%= travelPackage.slug %>">Details</a>
+            <a class="btn primary" href="/book?package=<%= travelPackage.slug %>">Book Now</a>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </section>
+</main>
+
+<%- include("partials/footer") %>

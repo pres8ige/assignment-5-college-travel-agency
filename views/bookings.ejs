@@ -1,0 +1,47 @@
+<%- include("partials/header", { pageTitle }) %>
+
+<main class="page-shell">
+  <section class="section-block">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Stored Requests</p>
+        <h1>Booking submissions</h1>
+      </div>
+    </div>
+
+    <% if (!bookings.length) { %>
+      <div class="message">No booking requests have been submitted yet.</div>
+    <% } else { %>
+      <div class="table-wrap card">
+        <table>
+          <thead>
+            <tr>
+              <th>Reference</th>
+              <th>Coordinator</th>
+              <th>College</th>
+              <th>Package</th>
+              <th>Students</th>
+              <th>Travel Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% bookings.forEach((booking) => { %>
+              <tr>
+                <td><%= booking.bookingId %></td>
+                <td><%= booking.coordinatorName %></td>
+                <td><%= booking.collegeName %></td>
+                <td><%= booking.packageTitle %></td>
+                <td><%= booking.students %></td>
+                <td><%= booking.travelDate %></td>
+                <td><span class="badge"><%= booking.status %></span></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </section>
+</main>
+
+<%- include("partials/footer") %>

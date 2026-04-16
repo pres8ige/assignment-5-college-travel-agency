@@ -1,0 +1,38 @@
+<%- include("partials/header", { pageTitle }) %>
+
+<main class="page-shell">
+  <section class="detail-hero panel">
+    <div>
+      <p class="eyebrow"><%= selectedPackage.category %> Package</p>
+      <h1><%= selectedPackage.title %></h1>
+      <p class="hero-text"><%= selectedPackage.summary %></p>
+    </div>
+    <div class="detail-price">
+      <span>Price / Student</span>
+      <strong>₹<%= selectedPackage.pricePerStudent %></strong>
+      <small><%= selectedPackage.seatsAvailable %> seats available</small>
+    </div>
+  </section>
+
+  <section class="detail-grid">
+    <article class="card">
+      <h2>Package Overview</h2>
+      <p><strong>Location:</strong> <%= selectedPackage.location %></p>
+      <p><strong>Duration:</strong> <%= selectedPackage.duration %></p>
+      <p><strong>Rating:</strong> <%= selectedPackage.rating %></p>
+      <p><strong>Category:</strong> <%= selectedPackage.category %></p>
+    </article>
+
+    <article class="card">
+      <h2>What is Included</h2>
+      <ul class="list">
+        <% selectedPackage.includes.forEach((item) => { %>
+          <li><%= item %></li>
+        <% }) %>
+      </ul>
+      <a class="btn primary" href="/book?package=<%= selectedPackage.slug %>">Request This Package</a>
+    </article>
+  </section>
+</main>
+
+<%- include("partials/footer") %>

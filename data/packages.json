@@ -1,0 +1,78 @@
+[
+  {
+    "id": 1,
+    "slug": "manali-adventure-camp",
+    "title": "Manali Adventure Camp",
+    "location": "Himachal Pradesh",
+    "duration": "4 Days / 3 Nights",
+    "category": "Adventure",
+    "pricePerStudent": 9500,
+    "seatsAvailable": 48,
+    "featured": true,
+    "rating": 4.8,
+    "summary": "Ideal for engineering and management students looking for trekking, camping, and team-building activities.",
+    "includes": [
+      "Volvo transport from Delhi",
+      "River crossing and zipline",
+      "Bonfire and guided trek",
+      "Shared accommodation and meals"
+    ]
+  },
+  {
+    "id": 2,
+    "slug": "jaipur-heritage-learning-tour",
+    "title": "Jaipur Heritage Learning Tour",
+    "location": "Rajasthan",
+    "duration": "3 Days / 2 Nights",
+    "category": "Educational",
+    "pricePerStudent": 7200,
+    "seatsAvailable": 60,
+    "featured": true,
+    "rating": 4.6,
+    "summary": "A culture-focused package combining architectural visits, museum sessions, and guided history walks.",
+    "includes": [
+      "Fort and palace entry tickets",
+      "Guided city heritage walk",
+      "Hotel stay with breakfast and dinner",
+      "On-ground travel coordinator"
+    ]
+  },
+  {
+    "id": 3,
+    "slug": "goa-coastal-retreat",
+    "title": "Goa Coastal Retreat",
+    "location": "Goa",
+    "duration": "5 Days / 4 Nights",
+    "category": "Leisure",
+    "pricePerStudent": 11800,
+    "seatsAvailable": 36,
+    "featured": false,
+    "rating": 4.7,
+    "summary": "A balanced student getaway with beach activities, resort stay, and optional water sports.",
+    "includes": [
+      "Airport pickup and drop",
+      "North and South Goa sightseeing",
+      "Resort accommodation with breakfast",
+      "Evening cultural event"
+    ]
+  },
+  {
+    "id": 4,
+    "slug": "mysuru-industrial-visit",
+    "title": "Mysuru Industrial Visit",
+    "location": "Karnataka",
+    "duration": "2 Days / 1 Night",
+    "category": "Industrial",
+    "pricePerStudent": 5400,
+    "seatsAvailable": 52,
+    "featured": false,
+    "rating": 4.4,
+    "summary": "Designed for academic departments arranging industry exposure and short educational trips.",
+    "includes": [
+      "Company visit coordination",
+      "Campus pickup by AC bus",
+      "Budget hotel stay",
+      "Travel insurance"
+    ]
+  }
+]
